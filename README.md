@@ -16,14 +16,12 @@ A terminal-based banking management system written in **C++** that simulates the
 ### Customer Management
 - Create new customers
 - View customer information
-- Update customer details
 - Delete customers
 
 ### Account Management
 - Create bank accounts
 - View account details
 - Close accounts
-- PIN validation
 
 ### Banking Transactions
 - Deposit money
