@@ -1,17 +1,25 @@
-# Executables
+# Build output
 *.exe
-
-# Object files
+*.out
 *.o
 *.obj
+*.d
 
-# VS Code settings
-.vscode/
+# Debug files
+*.pdb
+*.ilk
+*.dSYM/
 
-# Data files
+# Runtime data written by the program
 account.txt
 customer.txt
 transaction.txt
 
-# Optional log files
+# Editor / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Log files
 *.log

@@ -22,7 +22,7 @@ double initial_account_balance();
 void valid_balance(std::string&);
 
 std::ostream& operator<<(std::ostream &os,const Account &a) {
-    os << a.account_number << "|" << a.owner_id  << "|" << a.datetime_created << "|" << a.pin << "|" << a.balance << std::endl;
+    os << a.account_number << "|" << a.owner_id  << "|" << a.datetime_created << "|" << a.pin << "|" << std::fixed << std::setprecision(2) << a.balance << std::endl;
     return os;
 }
 

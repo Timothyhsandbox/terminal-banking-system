@@ -671,18 +671,21 @@ void Bank::transfer() {
             std::cin.clear();   // clear fail state
             std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 
-            //Input valild id
+            //Input and check the first account
             std::string acc1_id = input_acc_id();
             validate_account(acc1_id);
             auto& acc1 = accounts.at(acc1_id);
 
-            acc1.withdraw(amount);
-
-            //Input valild id
+            //Input and check the second account before moving any money
             std::string acc2_id = input_acc_id();
             validate_account(acc2_id);
             auto& acc2 = accounts.at(acc2_id);
 
+            if(acc1_id == acc2_id)
+                throw std::invalid_argument("Cannot transfer to the same account.");
+
+            //Both accounts are valid, so move the money
+            acc1.withdraw(amount);
             acc2.deposit(amount);
 
             log_transfer(acc1,acc2,amount);
@@ -702,7 +705,6 @@ void Bank::transfer() {
         std::cout << "transaction completed." << std::endl;
     }
     std::cout << std::string(52,'=') << std::endl;
-
 }
 
 void log_transfer(Account &from,Account &to,double amount) {
